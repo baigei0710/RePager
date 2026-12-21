@@ -1,0 +1,17 @@
+[Unit]
+Description=RePager daily weather
+Wants=network-online.target
+After=network-online.target repager.service
+[Service]
+Type=oneshot
+User=repager
+ExecStart=/usr/bin/python3 /opt/repager/weather.py
+UMask=0077
+ProtectSystem=strict
+ReadWritePaths=/var/lib/repager
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+TimeoutStartSec=50
+Restart=on-failure
+RestartSec=10min
